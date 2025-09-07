@@ -14,7 +14,6 @@ import styles from './sound.module.css';
 import type { Sound as SoundType } from '@/data/types';
 
 import { useKeyboardButton } from '@/hooks/use-keyboard-button';
-import { BrowserDetect } from '@/helpers/browser-detect';
 
 interface SoundProps extends SoundType {
   functional: boolean;
@@ -44,11 +43,9 @@ export const Sound = forwardRef<HTMLDivElement, SoundProps>(function Sound(
 
   const isLoading = useLoadingStore(state => state.loaders[src]);
 
-  const sound = useSound(
-    src,
-    { loop: true, volume: adjustedVolume },
-    BrowserDetect.isIOS() 
-  );
+  // Use Howler's Web Audio on iOS for proper per-sound volume control.
+  // Forcing html5 on iOS breaks volume adjustments; leave html5=false here.
+  const sound = useSound(src, { loop: true, volume: adjustedVolume }, false);
 
 
   useEffect(() => {

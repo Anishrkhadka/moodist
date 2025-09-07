@@ -7,6 +7,8 @@ import { useSnackbar } from '@/contexts/snackbar';
 import { cn } from '@/helpers/styles';
 
 import styles from './play.module.css';
+import { dispatch } from '@/lib/event';
+import { LOFI_PLAY_ALL, LOFI_PAUSE_ALL } from '@/constants/events';
 
 export function PlayButton() {
   const isPlaying = useSoundStore(state => state.isPlaying);
@@ -22,11 +24,21 @@ export function PlayButton() {
 
     if (noSelected) return showSnackbar('Please first select a sound to play.');
 
+    // If currently playing, we are going to pause; otherwise we will play.
+    if (isPlaying) {
+      dispatch(LOFI_PAUSE_ALL);
+    } else {
+      dispatch(LOFI_PLAY_ALL);
+    }
+
     toggle();
-  }, [showSnackbar, toggle, noSelected, locked]);
+  }, [showSnackbar, toggle, noSelected, locked, isPlaying]);
 
   useEffect(() => {
-    if (isPlaying && noSelected) pause();
+    if (isPlaying && noSelected) {
+      dispatch(LOFI_PAUSE_ALL);
+      pause();
+    }
   }, [isPlaying, pause, noSelected]);
 
   useHotkeys('shift+space', handleToggle, {}, [handleToggle]);

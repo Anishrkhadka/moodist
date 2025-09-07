@@ -1,6 +1,6 @@
-import { MediaSessionTrack } from './media-session-track';
 import { useEffect, useState } from 'react';
 import { useSSR } from '@/hooks/use-ssr';
+import { MediaSessionTrack } from './media-session-track';
 
 export function MediaControls() {
   const [mediaControlsEnabled, setMediaControlsEnabled] = useState(false);

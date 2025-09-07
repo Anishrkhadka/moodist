@@ -1,10 +1,14 @@
 version: '3.9'
+
 services:
   moodist:
-    image: ghcr.io/remvze/moodist
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: moodist
+    ports:
+      - '6060:8080'
+    restart: always
     logging:
       options:
         max-size: 1g
-    restart: always
-    ports:
-      - '8080:8080'
